@@ -1,0 +1,4 @@
+# The sandbox installs its own dependencies and needs no host data.
+**
+!sentia_agents/
+!sentia_agents/Dockerfile.sandbox

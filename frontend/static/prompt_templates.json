@@ -1,0 +1,19 @@
+{
+  "templates": [
+    {
+      "id": "daily_trend_tp",
+      "label": "Daily yield",
+      "prompt": "Plot daily FT1 yield by test program using pass_count divided by tested_count."
+    },
+    {
+      "id": "retest_rate",
+      "label": "Retest rate",
+      "prompt": "Which WS1 test program had the highest overall retest rate? Use total retested units divided by total tested units."
+    },
+    {
+      "id": "pareto_softbins",
+      "label": "Softbin Pareto",
+      "prompt": "Compare the most common failing softbins for RMA and non-RMA SLT1 lots. Exclude Passed."
+    }
+  ]
+}

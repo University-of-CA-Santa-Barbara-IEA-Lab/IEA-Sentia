@@ -1,0 +1,43 @@
+# Credentials and local settings
+.env
+.env.*
+!.env.example
+.dev-certs/
+*.pem
+*.p12
+*.pfx
+*.key
+.DS_Store
+
+# Python and test output
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.coverage
+/build/
+/dist/
+
+# Electron and Vite (frontend/build contains tracked icons and entitlements)
+node_modules/
+frontend/dist/
+frontend/release/
+frontend/build/icon.iconset/
+frontend/*.tsbuildinfo
+frontend/vite.config.js
+frontend/vite.config.d.ts
+*.dmg
+*.blockmap
+
+# Local inputs, chat history, and generated files
+raw_data/
+data/
+registries/
+user_uploads/
+agent_artifacts/
+session_store*.json*
+*.sqlite*
+*.log
+.sentia_agents/
+.agent_core2/
+.agent_skills/

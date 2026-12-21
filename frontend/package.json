@@ -1,0 +1,115 @@
+{
+  "name": "analytics-agent-frontend",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "main": "electron/main.cjs",
+  "scripts": {
+    "dev": "vite --open /react-index.html",
+    "build": "tsc --noEmit -p tsconfig.app.json && tsc --noEmit -p tsconfig.node.json && vite build",
+    "preview": "vite preview",
+    "desktop": "npm run build && electron .",
+    "desktop:dev": "electron .",
+    "backend:build": "node electron/build-backend.cjs",
+    "backend:prune-venv": "cd .. && .venv/bin/python scripts/prune_venv.py .venv",
+    "desktop:pack": "npm run build && npm run backend:build && electron-builder --dir",
+    "desktop:pack:win": "npm run build && npm run backend:build && electron-builder --win nsis",
+    "desktop:pack:mac": "npm run build && npm run backend:build && electron-builder --mac dmg"
+  },
+  "dependencies": {
+    "dompurify": "^3.4.7",
+    "electron-updater": "^6.3.9",
+    "marked": "^16.4.1",
+    "plotly.js-dist-min": "^3.5.1",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1"
+  },
+  "devDependencies": {
+    "@electron/notarize": "^2.5.0",
+    "@types/node": "^22.9.0",
+    "@types/react": "^18.3.12",
+    "@types/react-dom": "^18.3.1",
+    "@vitejs/plugin-react": "^6.0.2",
+    "electron": "^42.3.0",
+    "electron-builder": "^26.8.1",
+    "typescript": "^5.6.3",
+    "vite": "^8.0.14"
+  },
+  "build": {
+    "appId": "com.sentia.analytics-agent",
+    "productName": "Analytics Agent",
+    "afterSign": "electron/notarize.cjs",
+    "directories": {
+      "output": "release"
+    },
+    "files": [
+      "dist/**/*",
+      "electron/**/*",
+      "package.json"
+    ],
+    "extraResources": [
+      {
+        "from": "../analytics_app.py",
+        "to": "backend/analytics_app.py"
+      },
+      {
+        "from": "../sentia_agents",
+        "to": "backend/sentia_agents"
+      },
+      {
+        "from": "../requirements.txt",
+        "to": "backend/requirements.txt"
+      },
+      {
+        "from": "../dist/analytics-agent-backend",
+        "to": "backend-bin"
+      },
+      {
+        "from": "../analytic_ready_tables",
+        "to": "backend/analytic_ready_tables"
+      },
+      {
+        "from": "dist",
+        "to": "backend/frontend/dist"
+      },
+      {
+        "from": "static",
+        "to": "backend/frontend/static"
+      },
+      {
+        "from": "../scripts/setup.ps1",
+        "to": "setup.ps1"
+      }
+    ],
+    "mac": {
+      "icon": "build/icon.icns",
+      "target": ["dmg", "dir"],
+      "hardenedRuntime": true,
+      "gatekeeperAssess": false,
+      "extendInfo": {
+        "NSMicrophoneUsageDescription": "Analytics Agent uses the microphone to transcribe your voice questions when voice mode is enabled."
+      },
+      "entitlements": "build/entitlements.mac.plist",
+      "entitlementsInherit": "build/entitlements.mac.inherit.plist"
+    },
+    "win": {
+      "icon": "build/icon.ico",
+      "target": ["nsis"]
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true
+    },
+    "publish": [
+      {
+        "provider": "github",
+        "owner": "seoyeonkim010",
+        "repo": "Analytics_Agent",
+        "releaseType": "release"
+      }
+    ]
+  }
+}

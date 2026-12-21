@@ -1,0 +1,7 @@
+fastapi
+openai==2.38.0
+openai-agents[docker]==0.17.3
+pydantic>=2.12.2,<3
+python-dotenv
+python-multipart
+uvicorn[standard]
