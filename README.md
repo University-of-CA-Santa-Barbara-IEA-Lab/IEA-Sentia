@@ -59,3 +59,7 @@ The app saves your API key in a local `.env` file. Chats, uploads and generated 
 ## Citation
 
 If you use Analytics Agent in your research, please cite the [project paper on IEEE Xplore, document 11779461](https://ieeexplore.ieee.org/abstract/document/11779461). Use **Cite This** on the paper page to export the reference in your preferred format.
+
+## License
+
+This project is licensed under the [MIT License](LICENSE).
