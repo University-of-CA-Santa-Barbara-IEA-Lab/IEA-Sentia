@@ -54,6 +54,12 @@ npm --prefix frontend run desktop:pack:mac -- --publish never
 
 Build on the target platform. On Windows use `desktop:pack:win` instead. For an unpacked build use `desktop:pack`. Output goes to `frontend/release/`. The build copies the complete table directory into the application. Use a clean checkout and review the bundled data before distribution.
 
+### Build privacy
+
+Use a fresh checkout outside your home directory and a Python installation outside your user profile. The macOS preview was built with Homebrew Python 3.11 on Apple silicon. Check the location with `python -c "import sys; print(sys.base_prefix)"`. A virtual environment can still package libraries from its base interpreter. Compiled libraries and cached bytecode can retain absolute paths.
+
+Before uploading, mount the image read-only, verify its signature, inspect the app resources and extracted archives for local identifiers and secrets, and test the packaged backend. Compare the uploaded SHA-256 digest with `shasum -a 256` of the verified DMG. Keep installers in release assets. Automatic publishing and update checks are disabled for this preview.
+
 For macOS distribution use a Developer ID signing identity. The [notarization hook](../frontend/electron/notarize.cjs) expects `APPLE_ID`, `APPLE_APP_SPECIFIC_PASSWORD` and `APPLE_TEAM_ID` in the build environment. Keep credentials out of version control. Verify signing and notarization before sharing a production build.
 
 ## Sandbox troubleshooting

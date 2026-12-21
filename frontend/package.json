@@ -54,7 +54,8 @@
       },
       {
         "from": "../sentia_agents",
-        "to": "backend/sentia_agents"
+        "to": "backend/sentia_agents",
+        "filter": ["**/*.py", "**/*.md", "Dockerfile.sandbox"]
       },
       {
         "from": "../requirements.txt",
@@ -103,13 +104,6 @@
       "createDesktopShortcut": true,
       "createStartMenuShortcut": true
     },
-    "publish": [
-      {
-        "provider": "github",
-        "owner": "seoyeonkim010",
-        "repo": "Analytics_Agent",
-        "releaseType": "release"
-      }
-    ]
+    "publish": null
   }
 }

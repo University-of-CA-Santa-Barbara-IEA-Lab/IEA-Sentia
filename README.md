@@ -2,16 +2,16 @@
 
 Ask questions about semiconductor test data in plain English. Analytics Agent selects tables from a [catalog of 18 demo datasets](analytic_ready_tables/README.md), runs Python in Docker, and returns tables and interactive Plotly charts. You can ask follow-up questions in the same chat or export your results.
 
-**[Download for Apple silicon Macs](https://github.com/seoyeonkim010/Analytics_Agent/releases/download/v0.1.0/Analytics-Agent-0.1.0-arm64.dmg)** · [Release notes](https://github.com/seoyeonkim010/Analytics_Agent/releases/tag/v0.1.0) · [Run from source](#run-from-source) · [Citation](#citation)
+**[Download for Apple silicon Macs](https://github.com/seoyeonkim010/Analytics_Agent/releases/download/v0.1.0/Analytics-Agent-0.1.0-arm64-r2.dmg)** · [Release notes](https://github.com/seoyeonkim010/Analytics_Agent/releases/tag/v0.1.0) · [Run from source](#run-from-source) · [Citation](#citation)
 
 ## Install on macOS
 
 1. Start [Docker Desktop](https://www.docker.com/products/docker-desktop/) and wait for the engine to start. You also need an OpenAI API key. API usage may incur charges.
-2. Download **Analytics-Agent-0.1.0-arm64.dmg** (194 MiB) from the release above. Sign in to GitHub with repository access if prompted.
+2. Download **Analytics-Agent-0.1.0-arm64-r2.dmg** (148 MiB) from the release above. Sign in to GitHub with repository access if prompted.
 3. Open the disk image, drag **Analytics Agent** to **Applications**, then open it from there.
 4. Enter your own API key when prompted. The first analysis may take several minutes while Docker builds the analysis environment.
 
-This preview uses an ad hoc signature. If macOS blocks it, use the [source instructions](#run-from-source) below. The source includes Docker startup fixes made after the 0.1.0 installer was built.
+This preview uses an ad hoc signature. If macOS blocks it, use the [source instructions](#run-from-source) below. The r2 build includes Docker startup fixes. Download updates manually from the release page.
 
 ## Try the demo
 

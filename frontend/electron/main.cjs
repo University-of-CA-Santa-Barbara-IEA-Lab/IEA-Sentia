@@ -427,7 +427,7 @@ app.whenReady().then(async () => {
     app.quit();
   }
 
-  if (app.isPackaged) {
+  if (app.isPackaged && pathExists(path.join(process.resourcesPath, "app-update.yml"))) {
     try {
       const { autoUpdater } = require("electron-updater");
       autoUpdater.on("error", (err) => {
